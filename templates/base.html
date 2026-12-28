@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{ school_name|default:'Northstar Academy' }} school management platform">
+    <title>{% block title %}{{ school_name|default:'Northstar Academy' }}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body class="{% block body_class %}app-body{% endblock %}">
+    {% block app_shell %}
+    <div class="app-layout">
+        <aside class="sidebar" id="app-sidebar" aria-label="Main navigation">
+            <a class="brand brand--sidebar" href="{% url 'school:home' %}" aria-label="{{ school_name|default:'Northstar Academy' }} home">
+                <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="brand-copy"><strong>{{ school_name|default:'Northstar' }}</strong><small>ACADEMY</small></span>
+            </a>
+            <div class="sidebar-label">Workspace</div>
+            <nav class="sidebar-nav">
+                <a class="nav-item {% block nav_dashboard %}{% endblock %}" href="{% url 'school:dashboard' %}">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z"/></svg>Overview
+                </a>
+                {% if role_code == 'ADMIN' %}
+                    <a class="nav-item" href="{% url 'school:student_list' %}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 20v-1.5A3.5 3.5 0 0 0 12.5 15h-5A3.5 3.5 0 0 0 4 18.5V20m6-9a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm6-6.5a3 3 0 0 1 0 5.8M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.36"/></svg>Students</a>
+                    <a class="nav-item" href="{% url 'school:teacher_list' %}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Teachers</a>
+                    <a class="nav-item" href="{% url 'school:class_list' %}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Classrooms</a>
+                    <a class="nav-item" href="{% url 'school:attendance_home' %}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Zm3 8h3v3H8v-3Z"/></svg>Attendance</a>
+                    <a class="nav-item" href="{% url 'materials:list' %}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Materials</a>
+                    <a class="nav-item" href="{% url 'school:announcement_list' %}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v12H7l-3 3V5Zm4 4h8M8 13h5"/></svg>Announcements</a>
+                    <a class="nav-item" href="{% url 'school:assessment_list' %}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12v16H6zM9 8h6M9 12h6M9 16h4"/></svg>Assessments</a>
+                {% elif role_code == 'TEACHER' %}
+                    <a class="nav-item" href="{% url 'school:attendance_home' %}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Zm3 8h3v3H8v-3Z"/></svg>Attendance</a>
+                    <a class="nav-item" href="{% url 'materials:list' %}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Materials</a>
+                    <a class="nav-item" href="{% url 'school:announcement_list' %}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v12H7l-3 3V5Zm4 4h8M8 13h5"/></svg>Announcements</a>
+                    <a class="nav-item" href="{% url 'school:assessment_list' %}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12v16H6zM9 8h6M9 12h6M9 16h4"/></svg>Assessments</a>
+                {% elif role_code == 'STUDENT' %}
+                    <a class="nav-item" href="{% url 'school:my_attendance' %}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M7 16l3-4 3 2 4-6"/></svg>My attendance</a>
+                    <a class="nav-item" href="{% url 'materials:list' %}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Materials</a>
+                    <a class="nav-item" href="{% url 'school:announcement_list' %}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v12H7l-3 3V5Zm4 4h8M8 13h5"/></svg>Announcements</a>
+                    <a class="nav-item" href="{% url 'school:assessment_list' %}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12v16H6zM9 8h6M9 12h6M9 16h4"/></svg>Assessments</a>
+                {% endif %}
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="sidebar-profile">
+                    <span class="avatar avatar--small">{{ request.user.first_name|default:request.user.username|slice:':2'|upper }}</span>
+                    <span><strong>{{ request.user.get_full_name|default:request.user.username }}</strong><small>{{ role_label|default:'Member' }}</small></span>
+                    <a class="icon-button" href="{% url 'accounts:logout' %}" aria-label="Sign out">↪</a>
+                </div>
+            </div>
+        </aside>
+        <div class="app-main">
+            <header class="topbar">
+                <button class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-controls="app-sidebar" aria-expanded="false" data-menu-toggle>
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+                <div class="topbar-heading">{% block page_heading %}<span class="eyebrow">{{ school_name|default:'Northstar Academy' }}</span><h1>Overview</h1>{% endblock %}</div>
+                <div class="topbar-actions">
+                    <label class="search-box"><span class="sr-only">Search</span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="Search anything" aria-label="Search anything"></label>
+                    <div class="topbar-user"><span class="avatar">{{ request.user.first_name|default:request.user.username|slice:':2'|upper }}</span><span class="topbar-user-copy"><strong>{{ request.user.get_full_name|default:request.user.username }}</strong><small>{{ role_label|default:'Member' }}</small></span></div>
+                </div>
+            </header>
+            <div class="flash-messages" aria-live="polite">
+                {% for message in messages %}<div class="flash flash--{{ message.tags|default:'info' }}">{{ message }}<button type="button" aria-label="Dismiss message">&times;</button></div>{% endfor %}
+            </div>
+            <main class="page-content">{% block content %}{% endblock %}</main>
+        </div>
+    </div>
+    {% endblock %}
+    <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

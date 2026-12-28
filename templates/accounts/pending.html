@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Approval pending · Northstar Academy{% endblock %}
+{% block body_class %}auth-body{% endblock %}
+{% block app_shell %}
+<main class="auth-layout"><section class="auth-art"><a class="brand" href="{% url 'school:home' %}"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-copy"><strong>Northstar</strong><small>ACADEMY</small></span></a><div class="auth-art-copy"><span class="eyebrow">Almost there</span><h1>Your place is being prepared.</h1><p>Every student account is checked by a school administrator before access is granted.</p></div></section><section class="auth-panel"><div class="auth-panel-inner"><span class="eyebrow">Approval pending</span><h2>Thanks, {{ request.user.first_name|default:request.user.username }}.</h2><p class="auth-subtitle">Your registration is waiting for administrator approval. Please check back after your school confirms your account.</p><a class="button button--primary auth-submit" href="{% url 'accounts:logout' %}">Sign out <span aria-hidden="true">↗</span></a></div></section></main>
+{% endblock %}

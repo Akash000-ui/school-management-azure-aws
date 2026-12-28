@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Sign in · Northstar Academy{% endblock %}
+{% block body_class %}auth-body{% endblock %}
+{% block app_shell %}
+<main class="auth-layout">
+    <section class="auth-art" aria-label="Northstar Academy welcome panel">
+        <a class="brand" href="{% url 'school:home' %}"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-copy"><strong>Northstar</strong><small>ACADEMY</small></span></a>
+        <div class="auth-art-copy"><span class="eyebrow">Your school, in motion</span><h1>Make space for better school days.</h1><p>A simple, shared workspace for the people who make learning happen.</p></div>
+        <div class="auth-art-note"><span class="note-avatars"><span>JM</span><span>SK</span><span>AL</span></span><span>Welcome back to your school community.</span></div>
+    </section>
+    <section class="auth-panel"><div class="auth-panel-inner"><span class="eyebrow">Welcome back</span><h2>Sign in to your workspace</h2><p class="auth-subtitle">Use your school account to continue.</p>
+        {% if messages %}<div class="auth-messages">{% for message in messages %}<div class="flash flash--{{ message.tags|default:'info' }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+        <form method="post" class="auth-form">{% csrf_token %}<div class="form-field"><label for="id_username">Username</label><input id="id_username" name="username" type="text" autocomplete="username" required autofocus></div><div class="form-field"><label for="id_password">Password</label><input id="id_password" name="password" type="password" autocomplete="current-password" required></div><button class="button button--primary auth-submit" type="submit">Sign in <span aria-hidden="true">↗</span></button></form>
+        <p class="auth-footer">New student? <a href="{% url 'accounts:register' %}">Create an account</a></p>
+    </div></section>
+</main>
+{% endblock %}

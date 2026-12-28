@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Student registration · Northstar Academy{% endblock %}
+{% block body_class %}auth-body{% endblock %}
+{% block app_shell %}
+<main class="auth-layout auth-layout--register">
+    <section class="auth-art"><a class="brand" href="{% url 'school:home' %}"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-copy"><strong>Northstar</strong><small>ACADEMY</small></span></a><div class="auth-art-copy"><span class="eyebrow">Start your journey</span><h1>Your next right thing starts here.</h1><p>Register once, then keep your classes, attendance, and learning resources in one place.</p></div></section>
+    <section class="auth-panel"><div class="auth-panel-inner"><span class="eyebrow">Student access</span><h2>Create your account</h2><p class="auth-subtitle">Your registration will be reviewed by an administrator.</p>
+        <form method="post" class="auth-form">{% csrf_token %}{{ form.non_field_errors }}{% for field in form %}<div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<small class="form-error">{{ error }}</small>{% endfor %}</div>{% endfor %}<button class="button button--primary auth-submit" type="submit">Submit registration <span aria-hidden="true">↗</span></button></form>
+        <p class="auth-footer">Already registered? <a href="{% url 'accounts:login' %}">Sign in</a></p>
+    </div></section>
+</main>
+{% endblock %}

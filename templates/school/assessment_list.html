@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Assessments · Northstar Academy{% endblock %}
+{% block page_heading %}<span class="eyebrow">{{ role_label }} workspace</span><h1>Assessments</h1>{% endblock %}
+{% block content %}
+<div class="dashboard-intro"><div><span class="eyebrow">Level-based learning</span><p class="lead">Assessments are automatically shown according to the student’s assigned class.</p></div>{% if is_admin or is_teacher %}<a class="button button--primary button--compact" href="{% url 'school:assessment_create' %}">＋ New assessment</a>{% endif %}</div>
+<section class="announcement-list">
+    {% for assessment in assessments %}
+    <article class="panel announcement-card">
+        <div class="announcement-meta"><span class="announcement-badge">✓</span><span>{{ assessment.classroom.name }} · {{ assessment.classroom.section }}</span>{% if assessment.due_date %}<time>Due {{ assessment.due_date|date:'d M Y' }}</time>{% else %}<time>No due date</time>{% endif %}</div>
+        <h2>{{ assessment.title }}</h2>
+        <p><strong>{{ assessment.subject }}</strong> · Maximum marks: {{ assessment.max_marks }}</p>
+        {% if assessment.instructions %}<p>{{ assessment.instructions|linebreaksbr }}</p>{% endif %}
+        <div class="announcement-footer"><span>Created by {{ assessment.created_by.get_full_name|default:assessment.created_by.username|default:'School office' }}</span></div>
+    </article>
+    {% empty %}
+    <section class="panel empty-state"><strong>No assessments available</strong><p>Assessments created for your assigned class will appear here automatically.</p>{% if is_admin or is_teacher %}<a class="button button--primary button--compact" href="{% url 'school:assessment_create' %}">Create an assessment</a>{% endif %}</section>
+    {% endfor %}
+</section>
+{% endblock %}
