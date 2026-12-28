@@ -36,6 +36,13 @@ jobs:
           DJANGO_ALLOWED_HOSTS: localhost
         run: python manage.py check
 
+      - name: Collect static files
+        env:
+          DJANGO_SECRET_KEY: github-actions-check-key
+          DEBUG: 'False'
+          DJANGO_ALLOWED_HOSTS: localhost
+        run: python manage.py collectstatic --noinput
+
       - name: Deploy to Azure App Service
         uses: azure/webapps-deploy@v3
         with:
