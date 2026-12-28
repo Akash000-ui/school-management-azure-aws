@@ -99,10 +99,13 @@ if DB_ENGINE == "mysql":
         }
     }
 else:
+    sqlite_path = os.getenv("SQLITE_PATH", str(BASE_DIR / "db.sqlite3"))
+    if os.getenv("WEBSITE_SITE_NAME"):
+        sqlite_path = os.getenv("SQLITE_PATH", "/home/school_management.sqlite3")
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "db.sqlite3",
+            "NAME": sqlite_path,
         }
     }
 
